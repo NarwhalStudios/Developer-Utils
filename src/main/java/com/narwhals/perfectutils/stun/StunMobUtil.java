@@ -20,7 +20,7 @@ import com.hypixel.hytale.server.core.entity.effect.EffectControllerComponent;
 import com.hypixel.hytale.server.core.modules.interaction.InteractionModule;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.hypixel.hytale.server.npc.role.support.CombatSupport;
 import com.narwhals.perfectutils.PerfectUtilsPlugin;
 import com.narwhals.perfectutils.util.EffectUtil;
@@ -240,9 +240,9 @@ public final class StunMobUtil {
                 cae.clearPrimaryTarget();
             }
 
-            ComponentType<EntityStore, NPCEntity> npcComponentType = NPCEntity.getComponentType();
+            ComponentType<EntityStore, NPCComponent> npcComponentType = NPCComponent.getComponentType();
             if (npcComponentType != null) {
-                NPCEntity npcEntity = commandBuffer.getComponent(entityRef, npcComponentType);
+                NPCComponent npcEntity = commandBuffer.getComponent(entityRef, npcComponentType);
                 if (npcEntity != null) {
                     CombatSupport combatSupport = CombatSupport.get(entityRef, commandBuffer);
                     if (combatSupport != null) {
@@ -259,9 +259,9 @@ public final class StunMobUtil {
         if (entityRef == null || !entityRef.isValid()) return;
 
         try {
-            ComponentType<EntityStore, NPCEntity> npcComponentType = NPCEntity.getComponentType();
+            ComponentType<EntityStore, NPCComponent> npcComponentType = NPCComponent.getComponentType();
             if (npcComponentType != null) {
-                NPCEntity npcEntity = store.getComponent(entityRef, npcComponentType);
+                NPCComponent npcEntity = store.getComponent(entityRef, npcComponentType);
                 if (npcEntity != null) {
                     CombatSupport combatSupport = CombatSupport.get(entityRef, store);
                     if (combatSupport != null) {

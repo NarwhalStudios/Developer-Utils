@@ -15,7 +15,7 @@ import org.joml.Vector3d;
 import com.hypixel.hytale.server.core.asset.type.attitude.Attitude;
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.hypixel.hytale.server.npc.role.Role;
 import com.hypixel.hytale.server.npc.role.support.MarkedEntitySupport;
 import com.hypixel.hytale.server.npc.role.support.WorldSupport;
@@ -170,7 +170,7 @@ public final class AggroUtil {
 
     private static void forEachNpc(@Nonnull Store<EntityStore> store, @Nullable Vector3d origin,
             double radius, @Nonnull NpcVisitor visitor) {
-        ComponentType<EntityStore, NPCEntity> npcType = NPCEntity.getComponentType();
+        ComponentType<EntityStore, NPCComponent> npcType = NPCComponent.getComponentType();
         ComponentType<EntityStore, TargetMemory> targetMemoryType = TargetMemory.getComponentType();
         ComponentType<EntityStore, TransformComponent> transformType = TransformComponent.getComponentType();
         boolean radiusFilter = origin != null && radius > 0.0;
@@ -179,7 +179,7 @@ public final class AggroUtil {
         store.forEachChunk(npcType, (npcChunk, commandBuffer) -> {
             int size = npcChunk.size();
             for (int i = 0; i < size; i++) {
-                NPCEntity npcEntity = npcChunk.getComponent(i, npcType);
+                NPCComponent npcEntity = npcChunk.getComponent(i, npcType);
                 if (npcEntity == null) continue;
 
                 Role role = npcEntity.getRole();
