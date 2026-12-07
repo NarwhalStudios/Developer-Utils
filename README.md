@@ -129,7 +129,7 @@ When Perfect Utils is loaded, the calls dispatch through the adapter. When it is
 Requires:
 
 - JDK 25 (per `gradle.properties`).
-- A local Hytale install via the official launcher (Windows: `%APPDATA%\Hytale`). The build references `HytaleServer.jar` from there, from the `patchline` in `gradle.properties` (`release`). Build against the server line the manifest's `ServerVersion` names: Hytale Update 7 (server `0.7.x`) from 1.3.0, Update 6 (`0.6.x`) for 1.2.0, Update 5 (`0.5.x`) for 1.0.2 to 1.1.0.
+- A local Hytale install via the official launcher (Windows: `%APPDATA%\Hytale`). The build references `HytaleServer.jar` from there, from the `patchline` in `gradle.properties` (`release`). Build against the server line the manifest's `ServerVersion` names: Hytale Update 8 (server `0.8.x`) from 1.3.2, which won't load on Update 7; Update 7 (`0.7.x`) for 1.3.0 and 1.3.1; Update 6 (`0.6.x`) for 1.2.0; Update 5 (`0.5.x`) for 1.0.2 to 1.1.0.
 
 If your install is not in the default launcher location, set `hytaleHome` in a gitignored `local.properties` in the project root (for example `hytaleHome=D:/Games/Hytale`); `build.gradle` falls back to the launcher default when the file is absent.
 
@@ -137,7 +137,7 @@ If your install is not in the default launcher location, set `hytaleHome` in a g
 ./gradlew build
 ```
 
-Output: `build/libs/Perfect Utils-1.3.1.jar`.
+Output: `build/libs/Perfect Utils-1.3.2.jar`.
 
 The build is self-contained, with no external sibling-jar dependencies.
 

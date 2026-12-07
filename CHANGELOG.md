@@ -8,7 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
-- Built for Hytale Update 8. Older versions don't run on Update 8, and this one doesn't run on Update 7. A stunned creature's wake-up is timed by the plugin's own scheduler, which Update 8 adds in place of the server-wide one it removes, and the stun's combat-action reset uses Update 8's new call. Stuns and taunts find a creature through Update 8's NPC component, which takes the place of the old NPC entity Update 8 is retiring.
+- Built for Hytale Update 8 (0.8.x), and it won't load on Update 7: a server still on Update 7 stays on 1.3.1. Older versions don't run on Update 8. A stunned creature's wake-up is timed by the plugin's own scheduler, which Update 8 adds in place of the server-wide one it removes, and the stun's combat-action reset uses Update 8's new call. Stuns and taunts find a creature through Update 8's NPC component, which takes the place of the old NPC entity Update 8 is retiring.
 
 ## [1.3.1] - 2026-10-16
 
