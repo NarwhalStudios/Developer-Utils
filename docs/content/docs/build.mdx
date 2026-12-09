@@ -28,9 +28,10 @@ hytaleHome=D:/Games/Hytale
 `build.gradle` reads `hytaleHome` from this file when present and otherwise
 falls back to the launcher default above. `local.properties` is gitignored,
 so each machine keeps its own path. Build against the server line the
-manifest's `ServerVersion` names: Hytale Update 7 (server `0.7.x`) from 1.3.0,
-Update 6 (`0.6.x`) for 1.2.0, and Update 5 (`0.5.x`) for 1.0.2 to 1.1.0. A jar
-built against one update won't load on another.
+manifest's `ServerVersion` names: Hytale Update 8 (server `0.8.x`) from 1.3.2,
+Update 7 (`0.7.x`) for 1.3.0 and 1.3.1, Update 6 (`0.6.x`) for 1.2.0, and
+Update 5 (`0.5.x`) for 1.0.2 to 1.1.0. A jar built against one update won't
+load on another, so 1.3.2 won't load on Update 7.
 
 ## Build
 
@@ -44,7 +45,7 @@ On Windows, invoke Gradle through PowerShell:
 powershell -Command "cd 'D:\path\to\Developer-Utils'; & .\gradlew.bat build 2>&1"
 ```
 
-Output: `build/libs/Perfect Utils-1.3.1.jar`.
+Output: `build/libs/Perfect Utils-1.3.2.jar`.
 
 `build` also runs the deprecation gate (`gradle/deprecation-gate.gradle`),
 which fails on any call to a deprecated Hytale API not marked
